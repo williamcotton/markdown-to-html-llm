@@ -16,3 +16,5 @@ export * from './parser-utils';
 export * from './block-parser';
 export * from './inline-parser';
 export * from './github-extensions';
+export * from './html-parser';
+export * from './markdown-renderer';

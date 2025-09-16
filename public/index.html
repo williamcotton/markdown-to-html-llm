@@ -9,20 +9,23 @@
 <body>
     <div class="container">
         <header>
-            <h1>Markdown to HTML Parser</h1>
-            <p>Real-time GitHub-flavored CommonMark parser with TypeScript</p>
+            <h1>Markdown ⇄ HTML Converter</h1>
+            <p>Bidirectional GitHub-flavored CommonMark parser with TypeScript</p>
+            <div class="mode-toggle">
+                <button id="mode-toggle" class="btn mode-btn">Mode: Markdown → HTML</button>
+            </div>
         </header>
         
         <div class="editor-container">
             <div class="panel input-panel">
                 <div class="panel-header">
-                    <h3>Markdown Input</h3>
+                    <h3 id="input-title">Markdown Input</h3>
                     <div class="panel-tools">
                         <button id="clear-btn" class="btn btn-small">Clear</button>
                         <button id="example-btn" class="btn btn-small">Load Example</button>
                     </div>
                 </div>
-                <textarea id="markdown-input" placeholder="# Enter your markdown here...
+                <textarea id="text-input" placeholder="# Enter your markdown here...
 
 Try these features:
 - **Bold** and *italic* text
@@ -51,14 +54,14 @@ function hello() {
             
             <div class="panel output-panel">
                 <div class="panel-header">
-                    <h3>HTML Output</h3>
+                    <h3 id="output-title">HTML Output</h3>
                     <div class="panel-tools">
                         <button id="view-toggle" class="btn btn-small">View: Rendered</button>
-                        <button id="copy-btn" class="btn btn-small">Copy HTML</button>
+                        <button id="copy-btn" class="btn btn-small">Copy Output</button>
                     </div>
                 </div>
-                <div id="html-output" class="output-content rendered"></div>
-                <pre id="html-source" class="output-content source" style="display: none;"></pre>
+                <div id="rendered-output" class="output-content rendered"></div>
+                <pre id="source-output" class="output-content source" style="display: none;"></pre>
             </div>
         </div>
         

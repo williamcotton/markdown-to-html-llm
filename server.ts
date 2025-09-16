@@ -3,6 +3,8 @@ import cors from 'cors';
 import path from 'path';
 import { parse } from './parser';
 import { renderToHtml } from './html-renderer';
+import { parseHtmlToAST } from './html-parser';
+import { renderToMarkdown } from './markdown-renderer';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -13,18 +15,31 @@ app.use(express.static('public'));
 
 app.post('/api/convert', (req, res) => {
   try {
-    const { markdown } = req.body;
+    const { markdown, html, mode } = req.body;
     
-    if (typeof markdown !== 'string') {
-      return res.status(400).json({ error: 'Invalid input: markdown must be a string' });
+    if (mode === 'html-to-markdown') {
+      // Convert HTML to Markdown
+      if (typeof html !== 'string') {
+        return res.status(400).json({ error: 'Invalid input: html must be a string' });
+      }
+      
+      const ast = parseHtmlToAST(html);
+      const convertedMarkdown = renderToMarkdown(ast);
+      
+      res.json({ markdown: convertedMarkdown, ast });
+    } else {
+      // Convert Markdown to HTML (default)
+      if (typeof markdown !== 'string') {
+        return res.status(400).json({ error: 'Invalid input: markdown must be a string' });
+      }
+      
+      const ast = parse(markdown);
+      const convertedHtml = renderToHtml(ast);
+      
+      res.json({ html: convertedHtml, ast });
     }
-    
-    const ast = parse(markdown);
-    const html = renderToHtml(ast);
-    
-    res.json({ html, ast });
   } catch (error) {
-    console.error('Error converting markdown:', error);
+    console.error('Error converting:', error);
     res.status(500).json({ error: 'Internal server error' });
   }
 });

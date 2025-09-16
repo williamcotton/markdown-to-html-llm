@@ -35,6 +35,25 @@ header h1 {
 header p {
     color: #64748b;
     font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.mode-toggle {
+    margin-top: 15px;
+}
+
+.mode-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.mode-btn:hover {
+    background: #2563eb;
 }
 
 .editor-container {
@@ -94,7 +113,7 @@ header p {
     font-size: 0.8rem;
 }
 
-#markdown-input {
+#text-input {
     flex: 1;
     padding: 20px;
     border: none;
@@ -106,7 +125,7 @@ header p {
     background: #fafbfc;
 }
 
-#markdown-input::placeholder {
+#text-input::placeholder {
     color: #9ca3af;
 }
 
@@ -129,44 +148,44 @@ header p {
 }
 
 /* Markdown rendered content styles */
-#html-output h1, #html-output h2, #html-output h3, 
-#html-output h4, #html-output h5, #html-output h6 {
+#rendered-output h1, #rendered-output h2, #rendered-output h3, 
+#rendered-output h4, #rendered-output h5, #rendered-output h6 {
     margin: 1.5em 0 0.5em 0;
     color: #1e293b;
     font-weight: 600;
 }
 
-#html-output h1:first-child, #html-output h2:first-child, 
-#html-output h3:first-child, #html-output h4:first-child, 
-#html-output h5:first-child, #html-output h6:first-child {
+#rendered-output h1:first-child, #rendered-output h2:first-child, 
+#rendered-output h3:first-child, #rendered-output h4:first-child, 
+#rendered-output h5:first-child, #rendered-output h6:first-child {
     margin-top: 0;
 }
 
-#html-output h1 { font-size: 2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3rem; }
-#html-output h2 { font-size: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3rem; }
-#html-output h3 { font-size: 1.25rem; }
-#html-output h4 { font-size: 1.1rem; }
-#html-output h5 { font-size: 1rem; }
-#html-output h6 { font-size: 0.9rem; }
+#rendered-output h1 { font-size: 2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3rem; }
+#rendered-output h2 { font-size: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3rem; }
+#rendered-output h3 { font-size: 1.25rem; }
+#rendered-output h4 { font-size: 1.1rem; }
+#rendered-output h5 { font-size: 1rem; }
+#rendered-output h6 { font-size: 0.9rem; }
 
-#html-output p {
+#rendered-output p {
     margin: 1em 0;
 }
 
-#html-output ul, #html-output ol {
+#rendered-output ul, #rendered-output ol {
     margin: 1em 0;
     padding-left: 2em;
 }
 
-#html-output li {
+#rendered-output li {
     margin: 0.25em 0;
 }
 
-#html-output li input[type="checkbox"] {
+#rendered-output li input[type="checkbox"] {
     margin-right: 0.5em;
 }
 
-#html-output blockquote {
+#rendered-output blockquote {
     margin: 1em 0;
     padding-left: 1em;
     border-left: 4px solid #e2e8f0;
@@ -174,7 +193,7 @@ header p {
     font-style: italic;
 }
 
-#html-output code {
+#rendered-output code {
     background: #f1f5f9;
     padding: 2px 6px;
     border-radius: 4px;
@@ -183,7 +202,7 @@ header p {
     color: #dc2626;
 }
 
-#html-output pre {
+#rendered-output pre {
     background: #1e293b;
     color: #e2e8f0;
     padding: 16px;
@@ -192,66 +211,66 @@ header p {
     margin: 1em 0;
 }
 
-#html-output pre code {
+#rendered-output pre code {
     background: none;
     padding: 0;
     color: inherit;
     font-size: 0.875rem;
 }
 
-#html-output table {
+#rendered-output table {
     width: 100%;
     border-collapse: collapse;
     margin: 1em 0;
     border: 1px solid #e2e8f0;
 }
 
-#html-output th, #html-output td {
+#rendered-output th, #rendered-output td {
     padding: 8px 12px;
     text-align: left;
     border-bottom: 1px solid #e2e8f0;
 }
 
-#html-output th {
+#rendered-output th {
     background: #f8fafc;
     font-weight: 600;
     color: #374151;
 }
 
-#html-output tr:nth-child(even) {
+#rendered-output tr:nth-child(even) {
     background: #f9fafb;
 }
 
-#html-output a {
+#rendered-output a {
     color: #2563eb;
     text-decoration: none;
 }
 
-#html-output a:hover {
+#rendered-output a:hover {
     text-decoration: underline;
 }
 
-#html-output strong {
+#rendered-output strong {
     font-weight: 600;
     color: #1f2937;
 }
 
-#html-output em {
+#rendered-output em {
     font-style: italic;
 }
 
-#html-output del {
+#rendered-output del {
     text-decoration: line-through;
     color: #6b7280;
 }
 
-#html-output hr {
+#rendered-output hr {
     border: none;
     border-top: 1px solid #e2e8f0;
     margin: 2em 0;
 }
 
-#html-output img {
+#rendered-output img {
     max-width: 100%;
     height: auto;
     border-radius: 6px;
