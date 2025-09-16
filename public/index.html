@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown to HTML Parser Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Markdown to HTML Parser</h1>
+            <p>Real-time GitHub-flavored CommonMark parser with TypeScript</p>
+        </header>
+        
+        <div class="editor-container">
+            <div class="panel input-panel">
+                <div class="panel-header">
+                    <h3>Markdown Input</h3>
+                    <div class="panel-tools">
+                        <button id="clear-btn" class="btn btn-small">Clear</button>
+                        <button id="example-btn" class="btn btn-small">Load Example</button>
+                    </div>
+                </div>
+                <textarea id="markdown-input" placeholder="# Enter your markdown here...
+
+Try these features:
+- **Bold** and *italic* text
+- [Links](https://example.com)
+- `inline code`
+- ~~strikethrough~~
+
+## Lists
+- [ ] Todo item
+- [x] Completed item
+
+## Tables
+| Column 1 | Column 2 |
+|----------|----------|
+| Cell 1   | Cell 2   |
+
+```javascript
+// Code blocks with syntax highlighting
+function hello() {
+    console.log('Hello, world!');
+}
+```
+
+> Blockquotes work too!"></textarea>
+            </div>
+            
+            <div class="panel output-panel">
+                <div class="panel-header">
+                    <h3>HTML Output</h3>
+                    <div class="panel-tools">
+                        <button id="view-toggle" class="btn btn-small">View: Rendered</button>
+                        <button id="copy-btn" class="btn btn-small">Copy HTML</button>
+                    </div>
+                </div>
+                <div id="html-output" class="output-content rendered"></div>
+                <pre id="html-source" class="output-content source" style="display: none;"></pre>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Parse Time:</span>
+                <span id="parse-time">-</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Characters:</span>
+                <span id="char-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Words:</span>
+                <span id="word-count">0</span>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Built with TypeScript • Functional recursive descent parser • GitHub-flavored CommonMark</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
